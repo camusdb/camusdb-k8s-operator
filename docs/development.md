@@ -41,7 +41,7 @@ E2E_AUTH=true make test-e2e   # about 4 minutes
 make test-e2e                 # about 25 minutes
 ```
 
-It has 8 specs. Both runs passed 8 of 8 on `camusdb/camusdb:0.18.3`.
+It has 8 specs. Both runs passed 8 of 8 on `camusdb/camusdb:0.19.1`.
 
 The specs check:
 
