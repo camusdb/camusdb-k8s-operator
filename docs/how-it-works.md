@@ -51,7 +51,9 @@ the new image and are ready.
 - **Liveness** uses `/ping`. It only checks that the server answers. A node that is up but not yet a
   member is healthy, and a restart would not help it.
 - **Readiness** uses `/v1/cluster/health`. A node gets client traffic only when it is a serving
-  member.
+  member. From CamusDB 0.20 it must also reach a partition leader: a node on the minority side of a
+  network split stops being ready after about 12 seconds (3 times `raft.endElectionTimeoutMs`). If
+  the cluster loses its majority, no node is ready until the majority is back.
 
 ## Certificates come first
 
