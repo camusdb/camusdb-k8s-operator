@@ -415,8 +415,10 @@ func desiredStatefulSet(cluster *camusdbv1alpha1.CamusDBCluster, partition int32
 						},
 						// Readiness is the membership-aware check: 200 only once the node is
 						// initialized and holds a serving role, so client traffic never lands
-						// on a node that would refuse it. It needs no credentials, with
-						// authentication on or off.
+						// on a node that would refuse it. From CamusDB 0.20 it also turns 503
+						// on a node that has had no leader for the system partition, or for
+						// most of the partitions it hosts, for 3 election timeouts. It needs
+						// no credentials, with authentication on or off.
 						ReadinessProbe: &corev1.Probe{
 							ProbeHandler: corev1.ProbeHandler{HTTPGet: &corev1.HTTPGetAction{
 								Path: "/v1/cluster/health", Port: intstr.FromInt32(p.HTTP),
